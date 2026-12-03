@@ -1,0 +1,769 @@
+{
+  "checked": "2026-12-03",
+  "items": [
+    {
+      "id": "saved-data",
+      "name": "Encrypted data already captured",
+      "icon": "🗄️",
+      "cat": "everything",
+      "threat": "secrets",
+      "status": "old",
+      "fix": "stuck",
+      "level": "worry",
+      "short": "Anything someone recorded on the old maths",
+      "why": "Traffic and files encrypted with keys agreed over RSA or elliptic curves can be copied today and kept. If those maths fall, the copies open. This is 'harvest now, decrypt later', and it's why the clock started years before any break.",
+      "todo": "You can't re-encrypt what someone else already copied. Move the things that must stay secret for years onto post-quantum channels now, and stop sending long-lived secrets over anything still on the old maths.",
+      "sources": [
+        {
+          "t": "CISA, NSA and NIST: Quantum-readiness factsheet (2023)",
+          "u": "https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography"
+        }
+      ]
+    },
+    {
+      "id": "signal",
+      "name": "Signal",
+      "icon": "🔵",
+      "cat": "messaging",
+      "threat": "secrets",
+      "status": "moved",
+      "fix": "auto",
+      "level": "fine",
+      "short": "Post-quantum since 2023",
+      "why": "Signal added post-quantum key agreement (PQXDH) in September 2023 and a post-quantum ratchet (SPQR) in October 2025. A recording of your chats made today shouldn't open later.",
+      "todo": "Nothing. Keep the app updated.",
+      "sources": [
+        {
+          "t": "Signal: Quantum resistance and the Signal Protocol (PQXDH)",
+          "u": "https://signal.org/blog/pqxdh/"
+        },
+        {
+          "t": "Signal: Signal Protocol and post-quantum ratchets (SPQR)",
+          "u": "https://signal.org/blog/spqr/"
+        }
+      ]
+    },
+    {
+      "id": "imessage",
+      "name": "iMessage",
+      "icon": "🍏",
+      "cat": "messaging",
+      "threat": "secrets",
+      "status": "moved",
+      "fix": "auto",
+      "level": "fine",
+      "short": "Post-quantum (PQ3) since 2024",
+      "why": "Apple's PQ3 protocol arrived with iOS 17.4 in March 2024 and uses post-quantum keys both when a chat starts and as it goes on.",
+      "todo": "Nothing, as long as your devices are updated. Green-bubble SMS isn't covered.",
+      "sources": [
+        {
+          "t": "Apple Security Research: iMessage with PQ3",
+          "u": "https://security.apple.com/blog/imessage-pq3/"
+        }
+      ]
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "icon": "💬",
+      "cat": "messaging",
+      "threat": "secrets",
+      "status": "old",
+      "fix": "vendor",
+      "level": "worry",
+      "short": "End-to-end encrypted, but no post-quantum upgrade announced",
+      "why": "WhatsApp uses the Signal protocol, but the version without Signal's post-quantum upgrade. Meta hadn't announced one as of 3 December 2026. Messages recorded today rely on elliptic curves to stay private.",
+      "todo": "For anything that must stay secret for years (health, legal, money, sources), use Signal or iMessage until WhatsApp upgrades.",
+      "sources": [
+        {
+          "t": "WhatsApp Encryption Overview (technical whitepaper)",
+          "u": "https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf"
+        },
+        {
+          "t": "Feisty Duck: messaging encryption has come a long way, but falls short",
+          "u": "https://www.feistyduck.com/newsletter/issue_134_messaging_encryption_has_come_a_long_way_but_falls_short"
+        }
+      ]
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "icon": "✈️",
+      "cat": "messaging",
+      "threat": "secrets",
+      "status": "old",
+      "fix": "vendor",
+      "level": "worry",
+      "short": "Diffie-Hellman and RSA, per its own docs",
+      "why": "Telegram's MTProto 2.0 agrees keys with 2048-bit Diffie-Hellman and uses RSA to check the server. Ordinary chats are also readable by Telegram itself; only opt-in Secret Chats are end-to-end.",
+      "todo": "Don't use it for anything you'd mind being read later.",
+      "sources": [
+        {
+          "t": "Telegram: MTProto Mobile Protocol",
+          "u": "https://core.telegram.org/mtproto"
+        }
+      ]
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom encrypted meetings",
+      "icon": "🎥",
+      "cat": "messaging",
+      "threat": "secrets",
+      "status": "partial",
+      "fix": "you",
+      "level": "watch",
+      "short": "Post-quantum option since 2024, if you turn end-to-end on",
+      "why": "Zoom added post-quantum end-to-end encryption in May 2024, but end-to-end encryption is a setting you have to switch on. Ordinary meetings use Zoom's servers' keys.",
+      "todo": "Turn on end-to-end encryption for sensitive meetings.",
+      "sources": [
+        {
+          "t": "Zoom: post-quantum end-to-end encryption",
+          "u": "https://news.zoom.com/post-quantum-e2ee/"
+        }
+      ]
+    },
+    {
+      "id": "tuta",
+      "name": "Tuta Mail",
+      "icon": "✉️",
+      "cat": "messaging",
+      "threat": "secrets",
+      "status": "moved",
+      "fix": "auto",
+      "level": "fine",
+      "short": "Post-quantum for new accounts since 2024",
+      "why": "Tuta's TutaCrypt protocol adds post-quantum keys for mail between Tuta users, on by default for new accounts since March 2024. Its website's own connection is still classical (see the scan below).",
+      "todo": "Nothing for mail between Tuta users. Mail to other providers travels on their terms.",
+      "sources": [
+        {
+          "t": "Tuta: post-quantum cryptography",
+          "u": "https://tuta.com/blog/post-quantum-cryptography"
+        }
+      ]
+    },
+    {
+      "id": "https",
+      "name": "Web traffic (HTTPS)",
+      "icon": "🌐",
+      "cat": "web",
+      "threat": "secrets",
+      "status": "partial",
+      "fix": "vendor",
+      "level": "watch",
+      "short": "Browsers are ready; it depends on the site",
+      "why": "Chrome, Edge, Firefox and Safari all offer post-quantum key exchange (X25519MLKEM768). Whether you get it depends on the site. Our scan found 38 of 50 big sites accept it, and none offer the stronger hybrid NSA's CNSA 2.0 asks for.",
+      "todo": "Keep your browser updated. If you run a site, turn on X25519MLKEM768 (most CDNs have it) and test with cryptarch.",
+      "sources": [
+        {
+          "t": "Chromium blog: ML-KEM in Chrome",
+          "u": "https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html"
+        },
+        {
+          "t": "Cloudflare Radar: post-quantum adoption",
+          "u": "https://radar.cloudflare.com/post-quantum"
+        },
+        {
+          "t": "This site's cryptarch scan, 3 Dec 2026",
+          "u": "#scan"
+        }
+      ]
+    },
+    {
+      "id": "certs",
+      "name": "Website certificates (the padlock)",
+      "icon": "🔒",
+      "cat": "web",
+      "threat": "signatures",
+      "status": "old",
+      "fix": "vendor",
+      "level": "watch",
+      "short": "Every public certificate is RSA or elliptic curve",
+      "why": "The padlock proves you reached the real site. Every certificate in our scan is signed with RSA or ECDSA, and browsers don't accept post-quantum certificates yet. If those maths fall, anyone could pose as any site. Unlike recorded traffic, this can still be fixed before a break, by switching certificates.",
+      "todo": "Nothing for you yet. Site owners: shorten certificate lifetimes and automate renewal so a switch is quick when it comes.",
+      "sources": [
+        {
+          "t": "This site's cryptarch scan, 3 Dec 2026",
+          "u": "#scan"
+        }
+      ]
+    },
+    {
+      "id": "passkeys",
+      "name": "Passkeys",
+      "icon": "🔑",
+      "cat": "web",
+      "threat": "signatures",
+      "status": "partial",
+      "fix": "vendor",
+      "level": "fine",
+      "short": "Mostly elliptic curve; post-quantum ones started in October 2026",
+      "why": "Most passkeys sign with P-256 elliptic curves. 1Password began creating ML-DSA (post-quantum) passkeys in October 2026, for sites that accept them. A passkey signs a fresh challenge each time, so there's nothing useful to record today.",
+      "todo": "Keep using passkeys: they're still far safer than passwords. They'll move as sites and password managers add ML-DSA.",
+      "sources": [
+        {
+          "t": "1Password: post-quantum passkeys",
+          "u": "https://1password.com/blog/post-quantum-passkeys"
+        }
+      ]
+    },
+    {
+      "id": "google-signin",
+      "name": "'Sign in with Google' and similar",
+      "icon": "🧾",
+      "cat": "web",
+      "threat": "signatures",
+      "status": "old",
+      "fix": "vendor",
+      "level": "watch",
+      "short": "The sign-in tokens are RSA signatures",
+      "why": "When a site lets you sign in with Google, it trusts a token Google signs with RSA (RS256, per Google's published OpenID configuration). Forge that signature and you can sign in as anyone, anywhere that trusts it.",
+      "todo": "Nothing you can do; it's on Google and the other identity providers. Worth watching.",
+      "sources": [
+        {
+          "t": "Google's OpenID configuration (signing algorithms)",
+          "u": "https://accounts.google.com/.well-known/openid-configuration"
+        }
+      ]
+    },
+    {
+      "id": "dnssec",
+      "name": "DNSSEC",
+      "icon": "🧭",
+      "cat": "web",
+      "threat": "signatures",
+      "status": "old",
+      "fix": "vendor",
+      "level": "watch",
+      "short": "RSA or elliptic-curve signatures",
+      "why": "DNSSEC signs internet address records so they can't be faked. The algorithms in use are RSA and ECDSA (and Ed25519). Forged signatures would let someone redirect a domain.",
+      "todo": "Domain owners: nothing to switch to yet. Keep key rollover automated.",
+      "sources": [
+        {
+          "t": "IANA: DNSSEC algorithm numbers",
+          "u": "https://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-alg-numbers.xhtml"
+        }
+      ]
+    },
+    {
+      "id": "dkim",
+      "name": "Email sender checks (DKIM)",
+      "icon": "📨",
+      "cat": "web",
+      "threat": "signatures",
+      "status": "old",
+      "fix": "vendor",
+      "level": "watch",
+      "short": "RSA or elliptic-curve signatures",
+      "why": "DKIM is how a receiving mail server checks that mail from your domain is really from you. It signs with RSA (Ed25519 is optional). Forge it and phishing mail looks genuine.",
+      "todo": "Domain owners: rotate DKIM keys regularly and keep DMARC on.",
+      "sources": [
+        {
+          "t": "RFC 6376: DKIM",
+          "u": "https://datatracker.ietf.org/doc/html/rfc6376"
+        },
+        {
+          "t": "RFC 8463: Ed25519 for DKIM",
+          "u": "https://datatracker.ietf.org/doc/html/rfc8463"
+        }
+      ]
+    },
+    {
+      "id": "passwords",
+      "name": "Password hashes",
+      "icon": "#️⃣",
+      "cat": "web",
+      "threat": "none",
+      "status": "never",
+      "fix": "auto",
+      "level": "safe",
+      "short": "Hashing only, no RSA or curves",
+      "why": "Sites store passwords as one-way hashes (bcrypt, scrypt, Argon2). There's no RSA or elliptic curve involved, and quantum computers barely dent hashes.",
+      "todo": "The usual: a password manager, and a different password everywhere.",
+      "sources": [
+        {
+          "t": "OWASP: Password Storage Cheat Sheet",
+          "u": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+        }
+      ]
+    },
+    {
+      "id": "totp",
+      "name": "Authenticator app codes",
+      "icon": "⏱️",
+      "cat": "web",
+      "threat": "none",
+      "status": "never",
+      "fix": "auto",
+      "level": "safe",
+      "short": "A shared secret and a hash",
+      "why": "The six-digit codes come from a secret shared once and a hash of the time (TOTP). No public-key maths.",
+      "todo": "Nothing.",
+      "sources": [
+        {
+          "t": "RFC 6238: TOTP",
+          "u": "https://datatracker.ietf.org/doc/html/rfc6238"
+        }
+      ]
+    },
+    {
+      "id": "sms",
+      "name": "SMS codes",
+      "icon": "📱",
+      "cat": "web",
+      "threat": "none",
+      "status": "never",
+      "fix": "you",
+      "level": "safe",
+      "short": "No RSA or curves, but still easy to steal",
+      "why": "Text-message codes don't rely on RSA or curves, so this news doesn't touch them. They were already weak: SIM swaps and phishing take them today.",
+      "todo": "Use an authenticator app or a passkey where you can.",
+      "sources": [
+        {
+          "t": "NIST SP 800-63B: restricted authenticators",
+          "u": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+        }
+      ]
+    },
+    {
+      "id": "bitcoin",
+      "name": "Bitcoin wallets",
+      "icon": "🪙",
+      "cat": "money",
+      "threat": "signatures",
+      "status": "old",
+      "fix": "you",
+      "level": "watch",
+      "short": "Elliptic-curve signatures; the fix is still a proposal",
+      "why": "Bitcoin coins are controlled by secp256k1 elliptic-curve keys. BIP 360 (P2MR, first drafted as P2QRH) was merged into the proposals repository in 2026 but isn't active on the network. Your public key is only on the chain once you've spent from an address.",
+      "todo": "Don't reuse addresses, and keep coins in addresses you haven't spent from. Watch BIP 360.",
+      "sources": [
+        {
+          "t": "BIP 360 (bitcoin/bips)",
+          "u": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
+        }
+      ]
+    },
+    {
+      "id": "satoshi",
+      "name": "Satoshi-era Bitcoin",
+      "icon": "👻",
+      "cat": "money",
+      "threat": "signatures",
+      "status": "old",
+      "fix": "stuck",
+      "level": "worry",
+      "short": "Public keys already sitting on the chain",
+      "why": "The earliest coins (pay-to-public-key) put the public key on the chain for everyone to see. If elliptic curves fall, those coins can be taken, and many owners are gone or have lost their keys, so they can never move them.",
+      "todo": "If you hold early or reused-address coins, move them to a fresh address you haven't spent from.",
+      "sources": [
+        {
+          "t": "BIP 360 (bitcoin/bips): exposed public keys",
+          "u": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
+        }
+      ]
+    },
+    {
+      "id": "ethereum",
+      "name": "Ethereum accounts",
+      "icon": "💎",
+      "cat": "money",
+      "threat": "signatures",
+      "status": "old",
+      "fix": "vendor",
+      "level": "watch",
+      "short": "Elliptic-curve signatures; post-quantum is on the roadmap",
+      "why": "Ethereum accounts sign with secp256k1. Any account that has sent a transaction has its public key exposed. Quantum resistance is on Ethereum's roadmap, not live.",
+      "todo": "Watch the roadmap. Smart-contract wallets can switch signature schemes sooner than plain accounts.",
+      "sources": [
+        {
+          "t": "ethereum.org: future-proofing",
+          "u": "https://ethereum.org/en/roadmap/future-proofing/"
+        }
+      ]
+    },
+    {
+      "id": "monero",
+      "name": "Monero",
+      "icon": "🕶️",
+      "cat": "money",
+      "threat": "both",
+      "status": "old",
+      "fix": "stuck",
+      "level": "worry",
+      "short": "Elliptic curves for both keys and privacy",
+      "why": "Monero's privacy (hidden senders, receivers and amounts) is built on elliptic curves, and its whole history is public. If curves fall, past transactions could be unmasked, not just future coins stolen.",
+      "todo": "Assume the privacy of past transactions has a shelf life.",
+      "sources": [
+        {
+          "t": "Zero to Monero (technical guide)",
+          "u": "https://www.getmonero.org/library/Zero-to-Monero-2-0-0.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hardware-wallet",
+      "name": "Hardware wallets",
+      "icon": "🔐",
+      "cat": "money",
+      "threat": "signatures",
+      "status": "old",
+      "fix": "vendor",
+      "level": "watch",
+      "short": "They guard the key, not the maths",
+      "why": "A hardware wallet keeps your key off the internet, but the key is still an elliptic-curve key. It protects against malware, not against the maths falling.",
+      "todo": "Keep using it. Its protection against everyday theft is unchanged.",
+      "sources": [
+        {
+          "t": "BIP 360 (bitcoin/bips)",
+          "u": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
+        }
+      ]
+    },
+    {
+      "id": "mining",
+      "name": "Bitcoin mining",
+      "icon": "⛏️",
+      "cat": "money",
+      "threat": "none",
+      "status": "never",
+      "fix": "auto",
+      "level": "safe",
+      "short": "SHA-256 hashing, not signatures",
+      "why": "Mining is repeated SHA-256 hashing. No RSA, no curves.",
+      "todo": "Nothing.",
+      "sources": [
+        {
+          "t": "Bitcoin Wiki: block hashing algorithm",
+          "u": "https://en.bitcoin.it/wiki/Block_hashing_algorithm"
+        }
+      ]
+    },
+    {
+      "id": "qrl",
+      "name": "QRL",
+      "icon": "⚛️",
+      "cat": "money",
+      "threat": "signatures",
+      "status": "moved",
+      "fix": "auto",
+      "level": "fine",
+      "short": "Hash-based signatures from day one",
+      "why": "The Quantum Resistant Ledger has used XMSS, a hash-based signature, since it launched in 2018.",
+      "todo": "Nothing.",
+      "sources": [
+        {
+          "t": "The QRL",
+          "u": "https://www.theqrl.org/"
+        }
+      ]
+    },
+    {
+      "id": "cards",
+      "name": "Chip card payments",
+      "icon": "💳",
+      "cat": "money",
+      "threat": "signatures",
+      "status": "partial",
+      "fix": "vendor",
+      "level": "fine",
+      "short": "Card check is RSA; bank approval is not",
+      "why": "The chip proves the card is genuine with RSA (offline data authentication). The bank's approval of each payment uses shared-secret cryptograms, not RSA, so a forged card still fails online approval.",
+      "todo": "Nothing. Banks and card schemes own this one.",
+      "sources": [
+        {
+          "t": "EMVCo: EMV chip specifications",
+          "u": "https://www.emvco.com/specifications/"
+        }
+      ]
+    },
+    {
+      "id": "cash",
+      "name": "Cash",
+      "icon": "💵",
+      "cat": "money",
+      "threat": "none",
+      "status": "never",
+      "fix": "auto",
+      "level": "safe",
+      "short": "No maths at all",
+      "why": "Still works.",
+      "todo": "Nothing.",
+      "sources": []
+    },
+    {
+      "id": "wifi-wpa2",
+      "name": "WPA2 home Wi-Fi",
+      "icon": "📶",
+      "cat": "home",
+      "threat": "none",
+      "status": "never",
+      "fix": "auto",
+      "level": "safe",
+      "short": "No RSA or curves in the handshake",
+      "why": "WPA2 with a password uses a shared key and hashing. No public-key maths, so this news doesn't touch it (a weak password is still a weak password).",
+      "todo": "A long Wi-Fi password.",
+      "sources": [
+        {
+          "t": "IEEE 802.11i (WPA2)",
+          "u": "https://en.wikipedia.org/wiki/IEEE_802.11i-2004"
+        }
+      ]
+    },
+    {
+      "id": "wifi-wpa3",
+      "name": "WPA3 Wi-Fi",
+      "icon": "📡",
+      "cat": "home",
+      "threat": "secrets",
+      "status": "old",
+      "fix": "vendor",
+      "level": "watch",
+      "short": "The newer standard uses the older maths",
+      "why": "WPA3's handshake (SAE) runs on elliptic curves, usually P-256. It's a big step up from WPA2 against password guessing today. But someone who records a handshake now and can break curves later could test passwords offline, so a long password matters.",
+      "todo": "Keep WPA3, and use a long Wi-Fi password.",
+      "sources": [
+        {
+          "t": "Simultaneous Authentication of Equals (SAE)",
+          "u": "https://en.wikipedia.org/wiki/Simultaneous_Authentication_of_Equals"
+        }
+      ]
+    },
+    {
+      "id": "bluetooth",
+      "name": "Bluetooth pairing",
+      "icon": "🎧",
+      "cat": "home",
+      "threat": "secrets",
+      "status": "old",
+      "fix": "stuck",
+      "level": "watch",
+      "short": "Elliptic-curve handshake, per the spec",
+      "why": "Bluetooth LE Secure Connections pairs with elliptic-curve Diffie-Hellman on P-256. An attacker would have to record the pairing from nearby, so the risk is narrow, but the devices rarely get updated.",
+      "todo": "Pair sensitive devices somewhere private. Not worth losing sleep over.",
+      "sources": [
+        {
+          "t": "Bluetooth Core Specification",
+          "u": "https://www.bluetooth.com/specifications/specs/core-specification-6-0/"
+        }
+      ]
+    },
+    {
+      "id": "firmware",
+      "name": "Old devices and firmware",
+      "icon": "📟",
+      "cat": "home",
+      "threat": "signatures",
+      "status": "old",
+      "fix": "stuck",
+      "level": "worry",
+      "short": "Signed with old maths, often impossible to update",
+      "why": "Routers, cameras, cars and industrial kit check updates against RSA or elliptic-curve signatures baked into hardware. NSA singles these out: they can't be updated once fielded, so a forged update would be accepted for the device's whole life.",
+      "todo": "When you replace kit, ask whether it supports post-quantum (ML-DSA or LMS/XMSS) firmware signing. Plan to retire what can't.",
+      "sources": [
+        {
+          "t": "NSA press release, 2 Dec 2026",
+          "u": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+        },
+        {
+          "t": "NSA CNSA 2.0 FAQ",
+          "u": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF"
+        }
+      ]
+    },
+    {
+      "id": "passport",
+      "name": "E-passport chips",
+      "icon": "🛂",
+      "cat": "home",
+      "threat": "both",
+      "status": "old",
+      "fix": "stuck",
+      "level": "worry",
+      "short": "RSA and elliptic curves, and passports last ten years",
+      "why": "The chip's data is signed by your government with RSA or ECDSA, and readers talk to it over an elliptic-curve channel (ICAO Doc 9303). A passport issued today is still in use in 2036.",
+      "todo": "Nothing you can do; it's on the issuing countries.",
+      "sources": [
+        {
+          "t": "ICAO Doc 9303: Machine Readable Travel Documents",
+          "u": "https://www.icao.int/publications/doc-series/doc-9303"
+        }
+      ]
+    },
+    {
+      "id": "sim",
+      "name": "SIM network login",
+      "icon": "📶",
+      "cat": "home",
+      "threat": "none",
+      "status": "never",
+      "fix": "auto",
+      "level": "safe",
+      "short": "A shared secret key",
+      "why": "Your SIM proves itself to the network with a secret key shared with your operator (Milenage), not RSA or curves. 5G uses an elliptic curve only to hide your subscriber ID.",
+      "todo": "Nothing.",
+      "sources": [
+        {
+          "t": "3GPP TS 35.206 (Milenage)",
+          "u": "https://www.3gpp.org/dynareport/35206.htm"
+        }
+      ]
+    },
+    {
+      "id": "disk",
+      "name": "Disk encryption (FileVault, BitLocker)",
+      "icon": "💽",
+      "cat": "files",
+      "threat": "none",
+      "status": "never",
+      "fix": "auto",
+      "level": "safe",
+      "short": "AES, which is in NSA's new suite",
+      "why": "Full-disk encryption uses AES. AES-256 is part of CNSA 2.0, so it stays.",
+      "todo": "Nothing. Keep the recovery key somewhere safe.",
+      "sources": [
+        {
+          "t": "Apple Platform Security: FileVault",
+          "u": "https://support.apple.com/guide/security/volume-encryption-with-filevault-sec4c6dc1b6e/web"
+        }
+      ]
+    },
+    {
+      "id": "archives",
+      "name": "Password-protected files (7-Zip, VeraCrypt)",
+      "icon": "🗜️",
+      "cat": "files",
+      "threat": "none",
+      "status": "never",
+      "fix": "auto",
+      "level": "safe",
+      "short": "A password and AES-256",
+      "why": "These turn a password into an AES-256 key. No public-key maths involved.",
+      "todo": "Use a long password.",
+      "sources": [
+        {
+          "t": "VeraCrypt: encryption algorithms",
+          "u": "https://www.veracrypt.fr/en/Encryption%20Algorithms.html"
+        }
+      ]
+    },
+    {
+      "id": "ssh",
+      "name": "SSH",
+      "icon": "🖥️",
+      "cat": "work",
+      "threat": "secrets",
+      "status": "moved",
+      "fix": "you",
+      "level": "fine",
+      "short": "Post-quantum key exchange by default since 2022",
+      "why": "OpenSSH 9.0 (April 2022) made a post-quantum hybrid the default key exchange, and 10.0 (April 2025) moved to ML-KEM. Your SSH keys themselves (Ed25519, RSA) are still old-maths signatures.",
+      "todo": "Update old servers, and check with `cryptarch scan --ssh host`.",
+      "sources": [
+        {
+          "t": "OpenSSH 9.0 release notes",
+          "u": "https://www.openssh.com/txt/release-9.0"
+        },
+        {
+          "t": "OpenSSH 10.0 release notes",
+          "u": "https://www.openssh.com/txt/release-10.0"
+        }
+      ]
+    },
+    {
+      "id": "wireguard",
+      "name": "WireGuard without a pre-shared key",
+      "icon": "🛡️",
+      "cat": "work",
+      "threat": "secrets",
+      "status": "old",
+      "fix": "you",
+      "level": "worry",
+      "short": "Curve25519 only",
+      "why": "WireGuard's handshake is Curve25519. Its optional pre-shared key adds a layer that doesn't depend on curves, but most setups leave it out.",
+      "todo": "Add a pre-shared key to each peer, or use a VPN that negotiates one with post-quantum maths (Mullvad does).",
+      "sources": [
+        {
+          "t": "WireGuard: protocol and cryptography",
+          "u": "https://www.wireguard.com/protocol/"
+        }
+      ]
+    },
+    {
+      "id": "mullvad",
+      "name": "Mullvad VPN",
+      "icon": "🦔",
+      "cat": "work",
+      "threat": "secrets",
+      "status": "moved",
+      "fix": "auto",
+      "level": "fine",
+      "short": "Post-quantum tunnels by default on desktop since 2025",
+      "why": "Mullvad made quantum-resistant tunnels the default on desktop in January 2025, using ML-KEM and Classic McEliece to agree WireGuard's pre-shared key. Not yet the default on phones.",
+      "todo": "On mobile, check that 'Quantum-resistant tunnel' is on.",
+      "sources": [
+        {
+          "t": "Mullvad: quantum-resistant tunnels are now the default on desktop",
+          "u": "https://mullvad.net/en/blog/2025/1/9/quantum-resistant-tunnels-are-now-the-default-on-desktop"
+        }
+      ]
+    },
+    {
+      "id": "kerberos",
+      "name": "Kerberos logins",
+      "icon": "🏢",
+      "cat": "work",
+      "threat": "none",
+      "status": "never",
+      "fix": "auto",
+      "level": "safe",
+      "short": "Symmetric keys",
+      "why": "Ordinary Kerberos (and Active Directory sign-in) uses shared symmetric keys. Smartcard sign-in (PKINIT) does use RSA or Diffie-Hellman.",
+      "todo": "If you use smartcard sign-in, put it on the inventory.",
+      "sources": [
+        {
+          "t": "RFC 4120: Kerberos V5",
+          "u": "https://datatracker.ietf.org/doc/html/rfc4120"
+        }
+      ]
+    },
+    {
+      "id": "code-signing",
+      "name": "Software updates and code signing",
+      "icon": "📦",
+      "cat": "work",
+      "threat": "signatures",
+      "status": "old",
+      "fix": "vendor",
+      "level": "watch",
+      "short": "RSA or elliptic-curve signatures",
+      "why": "Your phone, laptop and every app check updates against RSA or ECDSA signatures. NSA's CNSA 2.0 puts software and firmware signing first in line, to be post-quantum only by 2030.",
+      "todo": "Vendors: start dual-signing. Everyone else: keep updates on, because that's how the switch will reach you.",
+      "sources": [
+        {
+          "t": "NSA CNSA 2.0 FAQ",
+          "u": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF"
+        }
+      ]
+    },
+    {
+      "id": "aes",
+      "name": "AES-256",
+      "icon": "🧱",
+      "cat": "files",
+      "threat": "none",
+      "status": "never",
+      "fix": "auto",
+      "level": "safe",
+      "short": "In NSA's new suite",
+      "why": "Symmetric encryption isn't built on RSA or curves. AES-256 is part of CNSA 2.0.",
+      "todo": "Nothing. Prefer AES-256 to AES-128 for long-lived data.",
+      "sources": [
+        {
+          "t": "NSA CNSA 2.0 FAQ",
+          "u": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF"
+        }
+      ]
+    }
+  ]
+}

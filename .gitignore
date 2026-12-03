@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+STATE.md
+.sessions/
+.project-map/
+scan-raw*.json
+out/
+targets.txt

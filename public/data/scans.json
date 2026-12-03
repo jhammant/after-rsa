@@ -1,0 +1,897 @@
+{
+ "tool": "cryptarch 0.2.0",
+ "scanned": "2026-12-03",
+ "sites": [
+  {
+   "host": "anthropic.com",
+   "sector": "AI labs",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA384",
+   "certExpiry": "2027-02-01",
+   "error": ""
+  },
+  {
+   "host": "chatgpt.com",
+   "sector": "AI labs",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA256",
+   "certExpiry": "2027-02-16",
+   "error": ""
+  },
+  {
+   "host": "claude.ai",
+   "sector": "AI labs",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA384",
+   "certExpiry": "2027-02-06",
+   "error": ""
+  },
+  {
+   "host": "gemini.google.com",
+   "sector": "AI labs",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA256",
+   "certExpiry": "2027-01-26",
+   "error": ""
+  },
+  {
+   "host": "openai.com",
+   "sector": "AI labs",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA256",
+   "certExpiry": "2027-02-12",
+   "error": ""
+  },
+  {
+   "host": "apple.com",
+   "sector": "Big tech",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA256",
+   "certExpiry": "2027-02-09",
+   "error": ""
+  },
+  {
+   "host": "cloudflare.com",
+   "sector": "Big tech",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA256",
+   "certExpiry": "2027-02-01",
+   "error": ""
+  },
+  {
+   "host": "facebook.com",
+   "sector": "Big tech",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2026-12-10",
+   "error": ""
+  },
+  {
+   "host": "google.com",
+   "sector": "Big tech",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA256",
+   "certExpiry": "2027-01-26",
+   "error": ""
+  },
+  {
+   "host": "linkedin.com",
+   "sector": "Big tech",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-04-22",
+   "error": ""
+  },
+  {
+   "host": "microsoft.com",
+   "sector": "Big tech",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "classicalGroups": [
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA384-RSA",
+   "certExpiry": "2027-01-30",
+   "error": ""
+  },
+  {
+   "host": "x.com",
+   "sector": "Big tech",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-02-11",
+   "error": ""
+  },
+  {
+   "host": "cisa.gov",
+   "sector": "Government",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA384",
+   "certExpiry": "2027-03-03",
+   "error": ""
+  },
+  {
+   "host": "gov.uk",
+   "sector": "Government",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2026-12-28",
+   "error": ""
+  },
+  {
+   "host": "ncsc.gov.uk",
+   "sector": "Government",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-02-15",
+   "error": ""
+  },
+  {
+   "host": "nist.gov",
+   "sector": "Government",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "P-256",
+    "P-384"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA384",
+   "certExpiry": "2027-03-02",
+   "error": ""
+  },
+  {
+   "host": "nsa.gov",
+   "sector": "Government",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-02-01",
+   "error": ""
+  },
+  {
+   "host": "whitehouse.gov",
+   "sector": "Government",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA384",
+   "certExpiry": "2027-01-03",
+   "error": ""
+  },
+  {
+   "host": "bbc.co.uk",
+   "sector": "News",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-01-24",
+   "error": ""
+  },
+  {
+   "host": "nytimes.com",
+   "sector": "News",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-03-19",
+   "error": ""
+  },
+  {
+   "host": "theguardian.com",
+   "sector": "News",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-03-05",
+   "error": ""
+  },
+  {
+   "host": "coinbase.com",
+   "sector": "Payments",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA256",
+   "certExpiry": "2027-02-17",
+   "error": ""
+  },
+  {
+   "host": "paypal.com",
+   "sector": "Payments",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-04-10",
+   "error": ""
+  },
+  {
+   "host": "visa.com",
+   "sector": "Payments",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA256",
+   "certExpiry": "2027-04-06",
+   "error": ""
+  },
+  {
+   "host": "1password.com",
+   "sector": "Privacy tools",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-02-26",
+   "error": ""
+  },
+  {
+   "host": "mullvad.net",
+   "sector": "Privacy tools",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA384",
+   "certExpiry": "2027-01-07",
+   "error": ""
+  },
+  {
+   "host": "proton.me",
+   "sector": "Privacy tools",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-01-25",
+   "error": ""
+  },
+  {
+   "host": "signal.org",
+   "sector": "Privacy tools",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA256",
+   "certExpiry": "2027-01-31",
+   "error": ""
+  },
+  {
+   "host": "telegram.org",
+   "sector": "Privacy tools",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-03-11",
+   "error": ""
+  },
+  {
+   "host": "whatsapp.com",
+   "sector": "Privacy tools",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2026-12-10",
+   "error": ""
+  },
+  {
+   "host": "barclays.co.uk",
+   "sector": "UK banks",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-04-29",
+   "error": ""
+  },
+  {
+   "host": "hsbc.co.uk",
+   "sector": "UK banks",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-06-02",
+   "error": ""
+  },
+  {
+   "host": "lloydsbank.com",
+   "sector": "UK banks",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-02-22",
+   "error": ""
+  },
+  {
+   "host": "monzo.com",
+   "sector": "UK banks",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-02-27",
+   "error": ""
+  },
+  {
+   "host": "nationwide.co.uk",
+   "sector": "UK banks",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "classicalGroups": [
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-04-18",
+   "error": ""
+  },
+  {
+   "host": "natwest.com",
+   "sector": "UK banks",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "classicalGroups": [
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-02-17",
+   "error": ""
+  },
+  {
+   "host": "revolut.com",
+   "sector": "UK banks",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA256",
+   "certExpiry": "2027-02-10",
+   "error": ""
+  },
+  {
+   "host": "starlingbank.com",
+   "sector": "UK banks",
+   "kex": "pq",
+   "pqGroups": [
+    "X25519MLKEM768"
+   ],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA256",
+   "certExpiry": "2027-02-04",
+   "error": ""
+  },
+  {
+   "host": "amazon.com",
+   "sector": "Big tech",
+   "kex": "classical",
+   "pqGroups": [],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-04-05",
+   "error": ""
+  },
+  {
+   "host": "github.com",
+   "sector": "Big tech",
+   "kex": "classical",
+   "pqGroups": [],
+   "classicalGroups": [
+    "X25519",
+    "P-256"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA256",
+   "certExpiry": "2027-01-27",
+   "error": ""
+  },
+  {
+   "host": "netflix.com",
+   "sector": "Big tech",
+   "kex": "classical",
+   "pqGroups": [],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA384",
+   "certExpiry": "2027-02-18",
+   "error": ""
+  },
+  {
+   "host": "bankofengland.co.uk",
+   "sector": "Government",
+   "kex": "classical",
+   "pqGroups": [],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-03-29",
+   "error": ""
+  },
+  {
+   "host": "irs.gov",
+   "sector": "Government",
+   "kex": "classical",
+   "pqGroups": [],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.2",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-06-05",
+   "error": ""
+  },
+  {
+   "host": "nhs.uk",
+   "sector": "Government",
+   "kex": "classical",
+   "pqGroups": [],
+   "classicalGroups": [
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.2",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-01-16",
+   "error": ""
+  },
+  {
+   "host": "parliament.uk",
+   "sector": "Government",
+   "kex": "classical",
+   "pqGroups": [],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.2",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-01-06",
+   "error": ""
+  },
+  {
+   "host": "wikipedia.org",
+   "sector": "News",
+   "kex": "classical",
+   "pqGroups": [],
+   "classicalGroups": [
+    "X25519",
+    "P-256"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA384",
+   "certExpiry": "2027-01-02",
+   "error": ""
+  },
+  {
+   "host": "mastercard.com",
+   "sector": "Payments",
+   "kex": "classical",
+   "pqGroups": [],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.2",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-03-26",
+   "error": ""
+  },
+  {
+   "host": "stripe.com",
+   "sector": "Payments",
+   "kex": "classical",
+   "pqGroups": [],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384",
+    "P-521"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA384",
+   "certExpiry": "2027-05-09",
+   "error": ""
+  },
+  {
+   "host": "tuta.com",
+   "sector": "Privacy tools",
+   "kex": "classical",
+   "pqGroups": [],
+   "classicalGroups": [
+    "P-256"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.3",
+   "certSig": "ECDSA-SHA384",
+   "certExpiry": "2027-02-22",
+   "error": ""
+  },
+  {
+   "host": "santander.co.uk",
+   "sector": "UK banks",
+   "kex": "classical",
+   "pqGroups": [],
+   "classicalGroups": [
+    "X25519",
+    "P-256",
+    "P-384"
+   ],
+   "classicalStillAccepted": true,
+   "tls": "TLS 1.2",
+   "certSig": "SHA256-RSA",
+   "certExpiry": "2027-03-24",
+   "error": ""
+  }
+ ]
+}

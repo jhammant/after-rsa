@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After RSA: what breaks if RSA and elliptic curves fall</title>
+<meta name="description" content="Explore what RSA and elliptic-curve cryptography protect, what has already moved to post-quantum, how ready 50 big websites are, and build your own worry list. Then test your own sites with cryptarch.">
+<meta property="og:title" content="After RSA: what breaks if RSA and elliptic curves fall">
+<meta property="og:description" content="39 everyday things, sorted by how they'd hurt and how far they've moved. Plus a cryptarch scan of 50 big websites, and your own worry list to export.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crypto.hammantlabs.com/">
+<meta property="og:image" content="https://crypto.hammantlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0c11">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔓</text></svg>">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">After <s>RSA</s></a>
+    <nav aria-label="Sections">
+      <a href="#week">This week</a>
+      <a href="#how">Two ways it hurts</a>
+      <a href="#board">The board</a>
+      <a href="#mine">My worry list</a>
+      <a href="#scan">50 big sites</a>
+      <a href="#test">Test yours</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">3 December 2026</div>
+    <h1>After <s>RSA</s></h1>
+    <p class="lead">This week the NSA told the US government to move off RSA and elliptic curves immediately, and eight of the biggest tech companies backed it. Nobody has shown either one broken. Here's what they protect, what has already moved, and what to do about the rest.</p>
+    <div class="cta">
+      <a class="btn primary" href="#mine">Build my worry list</a>
+      <a class="btn" href="#board">Explore the board</a>
+      <a class="btn" href="#test">Test a website</a>
+    </div>
+    <div class="stats" id="hero-stats" aria-live="polite"></div>
+    <p class="stat-note faint" id="hero-note"></p>
+  </div>
+</div>
+
+<section id="week">
+  <div class="wrap">
+    <h2>What happened this week</h2>
+    <p class="sub">A rumour, some real research, then the governments. In order, with sources.</p>
+    <ol class="timeline">
+      <li><time>25 Nov</time><div><p>The quantum computing researcher Scott Aaronson writes that he is <q>virtually certain, from multiple reliable sources</q> that AI labs are <q>sitting on one or more bombshells</q> in cryptography.</p><span class="src">Fortune</span></div></li>
+      <li><time>29 Nov</time><div><p>A claim that an AI lab has cracked 2048-bit RSA spreads on X. Elon Musk adds <q>I've heard this from a few people.</q> Nothing is published.</p><span class="src">Fortune</span></div></li>
+      <li><time>30 Nov</time><div><p>Anthropic publishes four theoretical papers on lattice cryptography: the maths under the <em>new</em> post-quantum standards, ML-KEM and ML-DSA, not RSA. The quantum attack only beats known methods at key sizes far beyond anything in use. The independent reviewers (CIRG): <q>The reported attack falls far short of compromising the current NIST standards.</q></p><span class="src">MIT Technology Review, Fortune</span></div></li>
+      <li><time>2 Dec</time><div><p>NSA tells owners of National Security Systems to <q>immediately accelerate</q> the move to post-quantum cryptography, with advisory PP-26-4956, <em>Immediate Actions to Push Toward Post-Quantum</em>. The post-quantum algorithms and deadlines don't change. The urgency does.</p><span class="src">NSA</span></div></li>
+      <li><time>2 Dec</time><div><p>NSA, CISA and the White House's cyber office say AI companies <q>have disclosed discoveries</q> that <q>impact the security of some cryptography currently in use</q>, but <q>do not present an immediate and widespread threat</q>. OpenAI, Anthropic, Google, Microsoft, Apple, Amazon, Oracle and Cloudflare back the call to move.</p><span class="src">NBC News, CyberInsider</span></div></li>
+      <li><time>2-3 Dec</time><div><p>Cloudflare's CEO, Matthew Prince: <q>Yes, we were briefed on something.</q> Asked what's affected: <q>Assume anything that uses RSA or Elliptic Curve cryptography.</q> Also: <q>We're not doomed.</q></p><span class="src">NBC News, CyberInsider</span></div></li>
+    </ol>
+    <div class="callout">
+      <p><b>What nobody has shown:</b> a practical attack on RSA or elliptic curves. The discoveries the governments mention haven't been published. The governments' line is "no immediate and widespread threat" and "move now anyway", because anything recorded today can be read later, and swapping cryptography takes years. This site takes the warnings at their word: <strong>it assumes RSA and elliptic curves fall, and the new post-quantum maths holds.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Two ways it hurts</h2>
+    <p class="sub">RSA and elliptic curves do two different jobs. If they fall, each job fails differently, and on a different clock.</p>
+    <div class="ways">
+      <article class="way secrets">
+        <div class="tag">Secrets</div>
+        <h3>Recorded today, read later</h3>
+        <p>Two ends agree a key over the internet so that no one listening can learn it. If the maths falls, a recording of that conversation opens up, years after it happened.</p>
+        <div class="clock" style="--w:100%">already running <i></i></div>
+        <p class="eg">Messaging, web traffic, VPNs, Wi-Fi handshakes. The fix has to land <em>before</em> the recording is made, which is why this is urgent now.</p>
+      </article>
+      <article class="way signatures">
+        <div class="tag">Signatures</div>
+        <h3>Forged later</h3>
+        <p>A signature proves who you are: the padlock, a sign-in, a software update, a crypto coin. A recording is no use here. The danger starts on the day the maths falls.</p>
+        <div class="clock" style="--w:35%">starts at the break <i></i></div>
+        <p class="eg">Fixable in time by switching signatures, <em>unless</em> it can't be updated: firmware in chips, passports, public keys already on a blockchain.</p>
+      </article>
+      <article class="way none">
+        <div class="tag">Neither</div>
+        <h3>Never used it</h3>
+        <p>Plenty of security doesn't use RSA or curves at all: AES encryption, password hashes, authenticator codes, SIM cards. This news doesn't touch them.</p>
+        <div class="clock" style="color:var(--safe);--w:0%">not affected <i></i></div>
+        <p class="eg">AES-256 is part of NSA's new suite. Quantum computers barely dent hashes.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="board">
+  <div class="wrap">
+    <h2>The board</h2>
+    <p class="sub">39 everyday things, by the way they'd hurt (rows) and how far they've moved (columns). The colour is my call on how much to worry. Tap anything for why, what to do, and the source.</p>
+    <div class="toolbar">
+      <div class="chips" id="cat-chips" role="group" aria-label="Filter by area"></div>
+      <input class="search" id="search" type="search" placeholder="Search: bitcoin, wifi, ssh..." aria-label="Search the board">
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="board" id="board-grid"></div>
+  </div>
+</section>
+
+<section id="mine">
+  <div class="wrap">
+    <h2>My worry list</h2>
+    <p class="sub">Pick what you use. You get a ranked list of what to worry about, what to watch and what to forget, with something to do about each. Export it, print it, or send it to whoever looks after your IT.</p>
+    <div class="mine-grid">
+      <div class="panel">
+        <div class="step">1 · Start from</div>
+        <div class="profiles" id="profiles"></div>
+        <div class="step">2 · Adjust: what do you use?</div>
+        <div class="picker" id="picker"></div>
+      </div>
+      <div class="panel report" id="report">
+        <div class="print-head"><h2>My After RSA worry list</h2><p>crypto.hammantlabs.com · checked 3 December 2026</p></div>
+        <div class="step">3 · Your list</div>
+        <div class="report-head" id="counts"></div>
+        <ol class="worries" id="worries"></ol>
+        <div class="exports">
+          <button class="btn small" data-export="link">Copy link</button>
+          <button class="btn small" data-export="md">Markdown</button>
+          <button class="btn small" data-export="csv">CSV</button>
+          <button class="btn small" data-export="png">Image</button>
+          <button class="btn small" data-export="print">Print / PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scan">
+  <div class="wrap">
+    <h2>How ready are 50 big websites?</h2>
+    <p class="sub" id="scan-sub">I pointed <a href="https://github.com/jhammant/cryptarch">cryptarch</a> at 50 well-known sites, and checked every result against OpenSSL.</p>
+    <div class="scan-stats" id="scan-stats"></div>
+    <div class="bars" id="scan-bars"></div>
+    <div class="toolbar"><div class="chips" id="sector-chips" role="group" aria-label="Filter by sector"></div></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Site</th><th>Sector</th><th>Post-quantum key exchange</th><th>CNSA 2.0 hybrid</th><th>TLS</th><th>Certificate</th></tr></thead>
+        <tbody id="scan-rows"></tbody>
+      </table>
+    </div>
+    <p class="faint" style="font-size:13px;margin-top:12px">One location, one moment. Big sites sit behind CDNs that can answer differently elsewhere. "Post-quantum" here means the server accepts X25519MLKEM768, the hybrid every major browser offers. CNSA 2.0 (NSA's bar for its own systems) wants ML-KEM-1024 with P-384.</p>
+  </div>
+</section>
+
+<section id="test">
+  <div class="wrap">
+    <h2>Test yours with cryptarch</h2>
+    <p class="sub">cryptarch is a free, open-source scanner: one Go binary, no dependencies. It connects to your sites, SSH servers and certificate stores, finds the cryptography they really use, and tells you what to fix first, with an NSA CNSA verdict on each finding.</p>
+    <div class="test-grid">
+      <div class="panel">
+        <h3>Scan a website in two commands</h3>
+        <p class="muted" style="margin:0">Needs Go 1.26 or later (<code>brew install go</code>).</p>
+<pre><button class="btn small copy" data-copy>Copy</button>go install github.com/jhammant/cryptarch/cmd/cryptarch@latest
+cryptarch scan yoursite.com</pre>
+        <p class="muted" style="margin:14px 0 0">More:</p>
+<pre><button class="btn small copy" data-copy>Copy</button>cryptarch scan --ssh git.yourcompany.com      # SSH servers
+cryptarch scan --certs /etc/ssl/certs          # certificate stores
+cryptarch scan --cbom estate.cbom.json @targets.txt   # a CycloneDX inventory
+cryptarch explain RSA-2048                     # why a verdict is what it is</pre>
+        <h3 style="margin-top:22px">Your domains, ready to paste</h3>
+        <label class="muted" for="domains" style="font-size:14px">One per line. Nothing leaves your browser.</label>
+        <textarea id="domains" spellcheck="false">example.com
+api.example.com
+vpn.example.com:443</textarea>
+        <pre id="gen-cmds"></pre>
+        <div class="exports">
+          <button class="btn small" id="dl-targets">targets.txt</button>
+          <button class="btn small" id="dl-ci">GitHub Actions check</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>NSA's six steps, as a checklist</h3>
+        <p class="muted" style="margin:0 0 14px">From advisory PP-26-4956. Written for national security systems, and the most concrete public plan for everyone else. Ticks are kept in this browser.</p>
+        <ol class="steps" id="nsa-steps"></ol>
+        <div class="exports"><button class="btn small" id="dl-plan">Export plan (Markdown)</button></div>
+        <h3 style="margin-top:26px">Why there's no scan box here</h3>
+        <p class="muted" style="margin:0">A web page can't open a raw TLS connection, so a box here would need a server of mine scanning whatever anyone typed in. The scan is a handful of ordinary handshakes, but an open scanner invites abuse. Running cryptarch yourself takes a minute, and your results stay with you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <h2>Sources and method</h2>
+    <div class="cols">
+      <p><strong>Placement.</strong> Each item is placed by what it runs on as of 3 December 2026, from the vendor's or standard's own documentation, linked on every card. The rows (secrets, signatures, neither) are fact. The colour, how much to worry, is my judgement, weighing the clock, who can fix it, and whether it can be updated at all.</p>
+      <p><strong>The assumption.</strong> Like the warnings, the board assumes RSA and elliptic curves fall and the new post-quantum maths (ML-KEM, ML-DSA, hash-based signatures) holds. Nobody has shown the first. This week's published research nicks the second, at sizes nobody uses.</p>
+      <p><strong>This week:</strong> <a href="https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/">Fortune, 1 Dec</a> · <a href="https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/">MIT Technology Review, 1 Dec</a> · <a href="https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556">NBC News, 3 Dec</a> · <a href="https://cyberinsider.com/nsa-urges-immediate-post-quantum-cryptography-transition/">CyberInsider, 3 Dec</a></p>
+      <p><strong>NSA:</strong> <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">press release, 2 Dec 2026</a> · <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">advisory PP-26-4956 (PDF)</a> · <a href="https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF">CNSA 2.0 FAQ (PDF)</a></p>
+      <p><strong>The scan.</strong> cryptarch 0.2.0 from the UK on 3 December 2026, each site's answer confirmed with OpenSSL 3.6 offering only X25519MLKEM768. The script and raw targets are in the repo.</p>
+      <p><strong>Credit.</strong> The idea of mapping everyday things by what they run on comes from <em>The Cooked Map</em> by @imjustnewatai. This is a separate take with its own layout, sources and scan.</p>
+      <p><strong>Open source.</strong> This site is MIT-licensed at <a href="https://github.com/jhammant/after-rsa">github.com/jhammant/after-rsa</a>. Spotted something wrong, or something missing? Open an issue: every card should trace back to a source.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Made by Jon Hammant · <a href="https://github.com/jhammant/cryptarch">cryptarch</a> · <a href="https://github.com/jhammant/after-rsa">source</a> · Not security advice for your specific setup: test it.</div>
+</footer>
+
+<dialog class="drawer" id="drawer" aria-labelledby="d-title">
+  <button class="btn small close" id="d-close" aria-label="Close">✕</button>
+  <div class="drawer-inner" id="d-body"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="card" width="1080" height="1350" hidden></canvas>
+<script src="./app.js"></script>
+</body>
+</html>

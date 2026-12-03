@@ -1,0 +1,7 @@
+{
+  "title": "After RSA: what breaks if RSA and elliptic curves fall",
+  "description": "Explore what RSA and elliptic curves protect, what has moved to post-quantum, how ready 50 big websites are, and build your own worry list.",
+  "static": "public",
+  "host": "crypto.hammantlabs.com",
+  "table": false
+}
