@@ -306,7 +306,7 @@
       g.fillText(k === "safe" ? "not affected" : LEVELS[k].label.toLowerCase(), x + 20, y + 106);
     });
     // items
-    const shown = list.filter((i) => i.level !== "safe").slice(0, 9);
+    const shown = list.filter((i) => i.level !== "safe").slice(0, 8);
     let y = 470;
     g.font = font(600, 34);
     for (const i of shown) {
